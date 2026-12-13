@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Factura</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .factura-box { max-width: 700px; margin: auto; padding: 20px; border: 1px solid #ccc; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .totales { text-align: right; margin-top: 20px; }
+        @media print { .no-print { display: none; } } /* Oculta botones al imprimir */
+    </style>
+</head>
+<body>
+
+    <div class="no-print" style="text-align: center; margin-bottom: 20px;">
+        <button onclick="cargarFactura()">Generar Reporte</button>
+        <button onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="factura-box" id="reporte-factura">
+        <h2>FACTURA N° <span id="num-factura">---</span></h2>
+        <p><strong>Cliente:</strong> <span id="cliente-nombre">---</span></p>
+        <p><strong>Cédula/RUC:</strong> <span id="cliente-id">---</span></p>
+        <p><strong>Fecha:</strong> <span id="fecha-factura">---</span></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cant.</th>
+                    <th>Descripción</th>
+                    <th>Precio Unit.</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="detalle-productos">
+                <!-- Se llena con JavaScript -->
+            </tbody>
+        </table>
+
+        <div class="totales">
+            <p>Subtotal: $<span id="subtotal">0.00</span></p>
+            <p>IVA (15%): $<span id="iva">0.00</span></p>
+            <h3>Total a Pagar: $<span id="total">0.00</span></h3>
+        </div>
+    </div>
+
+    <script src="reporte.js"></script>
+</body>
+</html>
